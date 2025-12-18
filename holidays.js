@@ -23,8 +23,14 @@ function loadHolidays() {
 
     message.innerText = "Loading..."; 
 
+    
+    const timeout = setTimeout(() => {
+        message.innerText = "Server is not responding. Please try again later.";
+    }, 10000); 
+
     fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/${countryCode}`)
         .then(response => {
+            clearTimeout(timeout); 
             if (response.status === 204) {
                 throw new Error("No holiday data available for this year/country");
             }
@@ -43,6 +49,7 @@ function loadHolidays() {
             });
         })
         .catch(error => {
+            clearTimeout(timeout); 
             message.innerText = error.message;
         });
 }

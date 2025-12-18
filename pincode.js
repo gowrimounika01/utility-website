@@ -20,11 +20,16 @@ function getPincode() {
         return;
     }
 
-    resultDiv.innerText = "Loading..."; // Show loading message
+    resultDiv.innerText = "Loading...";
+
+    const timeout = setTimeout(() => {
+        resultDiv.innerText = "Server is not responding. Please try again later.";
+    }, 10000);
 
     fetch(`https://api.postalpincode.in/pincode/${pin}`)
         .then(res => res.json())
         .then(data => {
+            clearTimeout(timeout);
             if (data[0].Status === "Success") {
                 const postOffice = data[0].PostOffice[0];
                 resultDiv.innerHTML = `
@@ -38,6 +43,7 @@ function getPincode() {
             }
         })
         .catch(() => {
+            clearTimeout(timeout);
             resultDiv.innerText = "Error fetching data";
         });
 }
